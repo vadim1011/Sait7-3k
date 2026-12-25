@@ -1,0 +1,82 @@
+$purple: #81008c;
+$btn-purple: #973499;
+$text: #2d2d2d;
+$text-muted: #999;
+$white: #ffffff;
+
+@mixin flex($justify: flex-start, $align: center) {
+    display: flex;
+    justify-content: $justify;
+    align-items: $align;
+}
+
+%base {
+    text-decoration: none;
+    font-size: 15px;
+    font-family: inherit;
+    transition: color 0.2s;
+}
+
+.top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+
+    .nav {
+        background: $white;
+        border: none;
+        border-radius: 0 0 18px 18px;
+        max-width: 1200px;
+        width: 90%;
+        margin: {
+            left: auto;
+            right: auto;
+        }
+        height: 70px;
+        @include flex(space-between);
+        padding: {
+            left: 36px;
+            right: 36px;
+        }
+        box-shadow: 0 8px 28px rgba(196, 86, 200, 0.22);
+
+        .logo {
+            @include flex;
+
+            img {
+                height: 30px;
+                object-fit: contain;
+            }
+        }
+
+        .menu {
+            list-style: none;
+            @include flex(center);
+            gap: 54px;
+
+            li {
+                .link {
+                    @extend %base;
+                    color: $text;
+                    font-weight: 500;
+
+                    &:hover {
+                        color: $purple;
+                    }
+                }
+            }
+        }
+
+        .act {
+            @include flex;
+
+            .icon {
+                height: 22px;
+                object-fit: contain;
+                cursor: pointer;
+            }
+        }
+    }
+}
